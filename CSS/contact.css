@@ -1,0 +1,386 @@
+/*
+    Shutter Solutions Website Stylesheet
+    Client Requirements: Classic & Elegant, Light & Bright with Blue and White Color Coding
+
+    This stylesheet provides the core design for the entire website.
+    It uses a clean blue and white palette with elegant typography and subtle
+    visual effects to create a professional and inviting aesthetic.
+*/
+
+/* --- 1. Global & Base Styles --- */
+/* A simple box-sizing reset for consistent layout calculation */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif; /* Elegant sans-serif for body text */
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff; /* Pure white for a light and bright background */
+    color: #2c3e50; /* A professional, dark navy blue for all text */
+}
+
+/* Reusable container for centering content */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto; /* Centers the container horizontally */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif; /* Classic serif font for headings */
+    font-weight: normal;
+    color: #2c3e50;
+}
+
+/* --- 2. Header and Navigation Menu --- */
+.header {
+    background-color: #2c3e50; /* Dark navy blue header background */
+    border-bottom: none;
+    position: fixed; /* Makes the header sticky at the top */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* Ensures the header is on top of other content */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Adds a professional shadow */
+    padding: 10px 0;
+}
+
+.header .container {
+    display: flex; /* Uses Flexbox for easy alignment of logo and nav */
+    justify-content: space-between; /* Puts space between logo and menu */
+    align-items: center; /* Vertically centers the items */
+}
+
+/* Style for the logo container in the header */
+.header-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between the SVG and the text */
+}
+
+.header-logo-svg {
+    width: 40px; /* Smaller size for the header */
+    height: 40px;
+}
+
+.logo {
+    margin: 0;
+    font-size: 1.8em;
+    color: #ffffff; /* White text for the logo */
+}
+
+.nav-list {
+    list-style: none; /* Removes bullet points */
+    padding: 0;
+    margin: 0;
+    transition: transform 0.3s ease-in-out;
+}
+
+.nav-list li {
+    display: inline-block; /* Aligns menu items horizontally */
+    margin-left: 25px; /* Spacing between navigation links */
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #ffffff; /* White text for nav links */
+    font-weight: bold;
+    font-size: 1em;
+    transition: color 0.3s ease, border-bottom 0.3s ease; /* Smooth hover effect */
+    padding-bottom: 5px;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #f0f0f0; /* Slightly lighter white on hover */
+    border-bottom: 2px solid #5a82a0; /* A classic blue underline on hover */
+}
+
+/* Mobile menu toggle button styles */
+.nav-toggle {
+    display: none; /* Hidden by default on desktop */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    width: 30px;
+    height: 30px;
+}
+
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    display: block;
+    background-color: #ffffff;
+    height: 3px;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.hamburger::before {
+    top: -8px;
+}
+
+.hamburger::after {
+    top: 8px;
+}
+
+/* Animation for the hamburger menu when active */
+.nav-toggle.active .hamburger {
+    transform: rotate(45deg);
+}
+
+.nav-toggle.active .hamburger::before {
+    top: 0;
+    opacity: 0;
+}
+
+.nav-toggle.active .hamburger::after {
+    top: 0;
+    transform: rotate(-90deg);
+}
+
+
+/* --- 3. Main Sections & Layout --- */
+body {
+    /* Add padding to the top of the body to prevent content from being hidden by the fixed header */
+    padding-top: 80px;
+}
+
+/* Hero section for sub-pages (like Services, About, etc.) */
+.hero-subpage {
+    background-color: #2c3e50; /* Dark blue background */
+    color: #fff;
+    padding: 80px 20px 40px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero-subpage h2 {
+    color: #ffffff;
+    font-size: 3em;
+}
+
+.hero-subpage p {
+    font-size: 1.2em;
+}
+
+/* General section styling (for the main content blocks) */
+section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+/* Layout for service items or features */
+.services-list, .features {
+    display: flex;
+    flex-wrap: wrap; /* Allows items to wrap to the next line on smaller screens */
+    justify-content: center;
+    gap: 30px; /* Space between items */
+    padding: 50px 0;
+}
+
+.service-item, .feature {
+    flex-basis: calc(33.333% - 20px); /* Three items per row on desktop */
+    background-color: #f5f5f5;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.service-item:hover, .feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.service-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+}
+
+.service-svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Call to action section */
+.call-to-action {
+    background-color: #e0e8f0; /* Light blue background */
+    padding: 50px;
+    text-align: center;
+    border-radius: 8px;
+    margin: 40px auto;
+}
+
+/* --- Contact Page Specific Styles --- */
+.contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 50px 0;
+}
+
+.contact-details, .contact-form-container {
+    flex: 1; /* Allows them to take equal space */
+    min-width: 300px; /* Minimum width before wrapping */
+    background-color: #f5f5f5;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    text-align: left; /* Align text to the left within these containers */
+}
+
+.contact-details h3, .contact-form-container h3 {
+    text-align: center; /* Center headings within these sections */
+    margin-bottom: 25px;
+    color: #2c3e50;
+}
+
+.contact-details p {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.contact-details a {
+    color: #5a82a0;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.contact-details a:hover {
+    color: #465d78;
+}
+
+.contact-form .form-group {
+    margin-bottom: 20px;
+}
+
+.contact-form label {
+    display: block; /* Labels on their own line */
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #465d78;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dcdcdc;
+    border-radius: 5px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+    border-color: #5a82a0;
+    box-shadow: 0 0 0 3px rgba(90, 130, 160, 0.2); /* Subtle focus glow */
+    outline: none;
+}
+
+.contact-form textarea {
+    resize: vertical; /* Allow vertical resizing */
+}
+
+.contact-form .btn-primary {
+    width: auto; /* Button size adjusts to content */
+    padding: 12px 30px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.form-note {
+    font-size: 0.9em;
+    color: #777;
+    margin-top: 20px;
+    text-align: center;
+}
+
+
+/* --- 4. Button & Link Styling (already defined above, but repeated for clarity) --- */
+/* (No changes needed here, existing styles apply) */
+
+/* --- 5. Footer --- */
+.footer {
+    background-color: #2c3e50; /* Dark navy blue, matching the logo color */
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 50px;
+}
+
+/* --- 6. Responsive Design (for smaller screens) --- */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: row; /* Keep logo and toggle side-by-side */
+        justify-content: space-between;
+    }
+    
+    .header-logo-container {
+        flex-direction: row; /* Keep logo icon and text side-by-side */
+        gap: 10px;
+    }
+
+    .nav-toggle {
+        display: block; /* Show the hamburger button on small screens */
+    }
+
+    .nav-list {
+        position: fixed; /* Use fixed position for full-screen overlay */
+        top: 60px; /* Position below the header */
+        right: 0;
+        background-color: #2c3e50; /* Full background for the menu */
+        width: 70%; /* Adjust width as needed */
+        height: calc(100vh - 60px); /* Fill the rest of the viewport height */
+        flex-direction: column; /* Stack menu items vertically */
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 20px;
+        transform: translateX(100%); /* Initially off-screen to the right */
+        transition: transform 0.3s ease-in-out; /* Smooth slide-in/out */
+        z-index: 999; /* Ensure menu is on top */
+    }
+
+    .nav-list.active {
+        transform: translateX(0); /* Slide into view when active */
+    }
+
+    .nav-list li {
+        width: 100%; /* Make list items take full width */
+        margin: 10px 0; /* Vertical spacing */
+    }
+
+    .nav-link {
+        display: block; /* Make links fill their list item space */
+        padding: 10px;
+        text-align: left;
+    }
+
+    .features, .services-list, .contact-info { /* Added contact-info here */
+        flex-direction: column; /* Stack feature/service/contact items vertically */
+    }
+    
+    .service-item, .feature, .contact-details, .contact-form-container { /* Each item takes full width */
+        flex-basis: 100%;
+        margin-bottom: 20px; /* Add spacing between stacked items */
+    }
+
+    .contact-details, .contact-form-container {
+        text-align: center; /* Center content for mobile */
+    }
+}

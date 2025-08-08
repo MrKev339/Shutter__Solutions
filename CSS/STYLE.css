@@ -1,0 +1,413 @@
+/*
+    Shutter Solutions Website Stylesheet
+    Client Requirements: Classic & Elegant, Light & Bright with Blue and White Color Coding
+
+    This stylesheet provides the core design for the entire website.
+    It uses a clean blue and white palette with elegant typography and subtle
+    visual effects to create a professional and inviting aesthetic.
+*/
+
+/* --- 1. Global & Base Styles --- */
+/* A simple box-sizing reset for consistent layout calculation */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif; /* Elegant sans-serif for body text */
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff; /* Pure white for a light and bright background */
+    color: #2c3e50; /* A professional, dark navy blue for all text */
+}
+
+/* Reusable container for centering content */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto; /* Centers the container horizontally */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif; /* Classic serif font for headings */
+    font-weight: normal;
+    color: #2c3e50;
+}
+
+/* --- 2. Header and Navigation Menu --- */
+.header {
+    background-color: #2c3e50; /* Dark navy blue header background */
+    border-bottom: none;
+    position: fixed; /* Makes the header sticky at the top */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* Ensures the header is on top of other content */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Adds a professional shadow */
+    padding: 10px 0;
+}
+
+.header .container {
+    display: flex; /* Uses Flexbox for easy alignment of logo and nav */
+    justify-content: space-between; /* Puts space between logo and menu */
+    align-items: center; /* Vertically centers the items */
+}
+
+/* Style for the logo container in the header */
+.header-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between the SVG and the text */
+}
+
+.header-logo-svg {
+    width: 40px; /* Smaller size for the header */
+    height: 40px;
+}
+
+.logo {
+    margin: 0;
+    font-size: 1.8em;
+    color: #ffffff; /* White text for the logo */
+}
+
+.nav-list {
+    list-style: none; /* Removes bullet points */
+    padding: 0;
+    margin: 0;
+    transition: transform 0.3s ease-in-out;
+}
+
+.nav-list li {
+    display: inline-block; /* Aligns menu items horizontally */
+    margin-left: 25px; /* Spacing between navigation links */
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #ffffff; /* White text for nav links */
+    font-weight: bold;
+    font-size: 1em;
+    transition: color 0.3s ease, border-bottom 0.3s ease; /* Smooth hover effect */
+    padding-bottom: 5px;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #f0f0f0; /* Slightly lighter white on hover */
+    border-bottom: 2px solid #5a82a0; /* A classic blue underline on hover */
+}
+
+/* Mobile menu toggle button styles */
+.nav-toggle {
+    display: none; /* Hidden by default on desktop */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    width: 30px;
+    height: 30px;
+}
+
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    display: block;
+    background-color: #ffffff;
+    height: 3px;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.hamburger::before {
+    top: -8px;
+}
+
+.hamburger::after {
+    top: 8px;
+}
+
+/* Animation for the hamburger menu when active */
+.nav-toggle.active .hamburger {
+    transform: rotate(45deg);
+}
+
+.nav-toggle.active .hamburger::before {
+    top: 0;
+    opacity: 0;
+}
+
+.nav-toggle.active .hamburger::after {
+    top: 0;
+    transform: rotate(-90deg);
+}
+
+
+/* --- 3. Main Sections & Layout --- */
+body {
+    /* Add padding to the top of the body to prevent content from being hidden by the fixed header */
+    padding-top: 80px;
+}
+
+/* Hero section for sub-pages (like Services, About, etc.) */
+.hero-subpage {
+    background-color: #2c3e50; /* Dark blue background */
+    color: #fff;
+    padding: 80px 20px 40px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero-subpage h2 {
+    color: #ffffff;
+    font-size: 3em;
+}
+
+.hero-subpage p {
+    font-size: 1.2em;
+}
+
+/* General section styling (for the main content blocks) */
+section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+/* Hero section on index.html with slideshow */
+.hero {
+    background-color: #fcfcfc; /* Off-white for a subtle contrast */
+    padding: 100px 20px;
+    margin-bottom: 40px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* More prominent shadow for the hero section */
+    position: relative; /* Essential for positioning the slideshow and content */
+    overflow: hidden; /* Hides any overflowing content */
+    min-height: 400px; /* Ensure the hero section has a minimum height */
+}
+
+.hero h2 {
+    font-size: 3em;
+    color: #ffffff; /* Changed to white for better contrast */
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Adds a shadow for readability */
+}
+
+.hero p {
+    font-size: 1.2em;
+    color: #ffffff; /* Changed to white for better contrast */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); /* Adds a shadow for readability */
+}
+
+/* Slideshow specific styling */
+.slideshow-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Puts the slideshow images in the background */
+}
+
+.mySlides {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.mySlides img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the entire container without stretching */
+}
+
+.fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+}
+
+@keyframes fade {
+    from {opacity: .4}
+    to {opacity: 1}
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3; /* Ensures the text and buttons are on top of the overlay */
+}
+
+/* The dots/bullets/indicators for slideshow */
+.slide-dots {
+    text-align: center;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+}
+
+.dot {
+    cursor: pointer;
+    height: 15px;
+    width: 15px;
+    margin: 0 2px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.6s ease;
+}
+
+.active, .dot:hover {
+    background-color: #5a82a0;
+}
+
+
+/* Layout for service items or features */
+.services-list, .features {
+    display: flex;
+    flex-wrap: wrap; /* Allows items to wrap to the next line on smaller screens */
+    justify-content: center; /* Center items when they don't fill the row */
+    padding: 50px 0;
+    align-items: stretch; /* Ensures all items in the row have the same height */
+}
+
+.service-item, .feature {
+    /* Adjusted flex-basis for better compatibility and explicit margins */
+    flex-basis: calc(33.333% - 40px); /* Slightly more space for margins */
+    margin: 10px; /* Add margin around each item */
+    background-color: #f5f5f5;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s ease;
+    display: flex; /* Use flexbox for internal content alignment */
+    flex-direction: column; /* Stack content vertically */
+    justify-content: space-between; /* Push buttons to bottom if content varies */
+    flex-grow: 1; /* Allow items to grow to fill space */
+    flex-shrink: 0; /* Prevent items from shrinking below their content size */
+    min-width: 280px; /* Ensure a minimum width for each feature box */
+}
+
+.service-item:hover, .feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.service-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+}
+
+.service-svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Styling for images within feature/service articles */
+.feature-image {
+    width: 100%;
+    height: 200px; /* Fixed height for consistency */
+    object-fit: cover; /* Ensures images cover the area without distortion */
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.feature h3 {
+    margin-bottom: 15px;
+}
+
+.feature p {
+    flex-grow: 1; /* Allows paragraph to take available space, pushing button down */
+}
+
+
+/* Call to action section */
+.call-to-action {
+    background-color: #e0e8f0; /* Light blue background */
+    padding: 50px;
+    text-align: center;
+    border-radius: 8px;
+    margin: 40px auto;
+}
+
+/* --- 4. Button & Link Styling (already defined above, but repeated for clarity) --- */
+/* (No changes needed here, existing styles apply) */
+
+/* --- 5. Footer --- */
+.footer {
+    background-color: #2c3e50; /* Dark navy blue, matching the logo color */
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 50px;
+}
+
+/* --- 6. Responsive Design (for smaller screens) --- */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: row; /* Keep logo and toggle side-by-side */
+        justify-content: space-between;
+    }
+    
+    .header-logo-container {
+        flex-direction: row; /* Keep logo icon and text side-by-side */
+        gap: 10px;
+    }
+
+    .nav-toggle {
+        display: block; /* Show the hamburger button on small screens */
+    }
+
+    .nav-list {
+        position: fixed; /* Use fixed position for full-screen overlay */
+        top: 60px; /* Position below the header */
+        right: 0;
+        background-color: #2c3e50; /* Full background for the menu */
+        width: 70%; /* Adjust width as needed */
+        height: calc(100vh - 60px); /* Fill the rest of the viewport height */
+        flex-direction: column; /* Stack menu items vertically */
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 20px;
+        transform: translateX(100%); /* Initially off-screen to the right */
+        transition: transform 0.3s ease-in-out; /* Smooth slide-in/out */
+        z-index: 999; /* Ensure menu is on top */
+    }
+
+    .nav-list.active {
+        transform: translateX(0); /* Slide into view when active */
+    }
+
+    .nav-list li {
+        width: 100%; /* Make list items take full width */
+        margin: 10px 0; /* Vertical spacing */
+    }
+
+    .nav-link {
+        display: block; /* Make links fill their list item space */
+        padding: 10px;
+        text-align: left;
+    }
+
+    .features, .services-list, .contact-info { /* Added contact-info here */
+        flex-direction: column; /* Stack feature/service/contact items vertically */
+    }
+    
+    .service-item, .feature, .contact-details, .contact-form-container { /* Each item takes full width */
+        flex-basis: 100%;
+        margin-bottom: 20px; /* Add spacing between stacked items */
+    }
+
+    .contact-details, .contact-form-container {
+        text-align: center; /* Center content for mobile */
+    }
+}
